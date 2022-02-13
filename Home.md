@@ -153,12 +153,20 @@ java 指令集是基于栈结构的（Instruction Set Architecture， ISA）。�
 JVM 指令系统官方说明文档链接如下：
 [https://docs.oracle.com/javase/specs/jvms/se14/html/jvms-2.html#jvms-2.11.1-220](https://docs.oracle.com/javase/specs/jvms/se14/html/jvms-2.html#jvms-2.11.1-220)
 比如常用的Type support in the Java Virtual Machine instruction set 如下，其他的比如**方法调用指令、异常处理指令，同步指令，分支跳转指令、对象创建指令、栈管理指令**等官方文档均由说明。
+
+
 ![Type support in the Java Virtual Machine instruction set](https://img-blog.csdnimg.cn/b50df95e40d040169031e79d56ad48be.png?x-oss-process=image/watermark,type_d3F5LXplbmhlaQ,shadow_50,text_Q1NETiBAd2VueWlraW5n,size_19,color_FFFFFF,t_70,g_se,x_16#pic_center)
+
+
 &emsp;最后一块本工具涉及的知识是ASM 框架。ASM 框架有Core API和Tree API，本工具使用Core API，二者差异类似于xml  SAX 和DOM API。需要学习研究的可查看看官网文档链接：
 [https://asm.ow2.io/asm4-guide.pdf](https://asm.ow2.io/asm4-guide.pdf)）
  Core API 主要类图结构如下：
+
+
  ![ASM core Api 类图结构](https://img-blog.csdnimg.cn/fa09b923ec45417caaafaa693ff5fb2c.jpg?x-oss-process=image/watermark,type_d3F5LXplbmhlaQ,shadow_50,text_Q1NETiBAd2VueWlraW5n,size_20,color_FFFFFF,t_70,g_se,x_16#pic_center)
- 以上简要描述了本工具所涉及的理论知识体系和相应的操作框架。限于篇幅，本文不做展开描述。有兴趣者可自行查阅资料学习研究。
+ 
+
+&emsp;以上简要描述了本工具所涉及的理论知识体系和相应的操作框架。限于篇幅，本文不做展开描述。有兴趣者可自行查阅资料学习研究。
  
  #### 3.4.1  框架设计
  &emsp;  本工具设计上分为三层。工具框架设计图如下：  
