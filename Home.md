@@ -5,9 +5,13 @@
 ## 2 现状
 &emsp;既然这类工具应用需求旺盛，必然会有各路大神出来贡献自己的成果，开源世界里有spring，oracle，Apache等社群、公司或者个人贡献的bean copy框架。 运行模式大体分为三类：一类是运行期 反射调用set/get 或者是直接对成员变量赋值 。 该方式通过invoke执行赋值，实现时一般会采用beanutil, Javassist等开源库。这类的代表：Dozer,ModelMaper；第二类是通过代码动态生成转换程序源码，然后调用编译器动态生成set/get代码的class文件 ，在运行时直接调用该class文件。该方式实际上扔会存在set/get代码，只是不需要自己写了。 这类的代表：MapStruct、Selma、Orika；第三种是运行时动态生成get/set 字节码类，通过自定义类加载器运行。代表工具是cglib 的BeanCopier。
 这些通用工具在功能、性能、使用便捷性功能拓展性等维度上各有千秋。下图是常用转换框架思维导图。
+
+
 ![bean 转换框架总结](https://img-blog.csdnimg.cn/7e9226b38277421b87a516a2514b0802.jpg?x-oss-process=image/watermark,type_ZHJvaWRzYW5zZmFsbGJhY2s,shadow_50,text_Q1NETiBAd2VueWlraW5n,size_20,color_FFFFFF,t_70,g_se,x_16#pic_center)
 **github 上有人对比了不同bean转换工具之间的性能，链接如下**
 [ https://github.com/arey/java-object-mapper-benchmark](https://github.com/arey/java-object-mapper-benchmark)
+
+
 ![bean转换工具性能对比](https://img-blog.csdnimg.cn/5d63f88b3e574ee1847f97f6f5b740b0.png?x-oss-process=image/watermark,type_ZHJvaWRzYW5zZmFsbGJhY2s,shadow_50,text_Q1NETiBAd2VueWlraW5n,size_20,color_FFFFFF,t_70,g_se,x_16#pic_center)
 
 &emsp;从上面可以看出MapStruct和Selma 性能和Manual 方式调用get set 效率大体相当。MapStruct和Selma都是基于JSR 269的Java注解处理器实现的（*以下博客链接对这块讲解比较详细*）。
