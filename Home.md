@@ -8,6 +8,8 @@
 
 
 ![bean 转换框架总结](https://img-blog.csdnimg.cn/7e9226b38277421b87a516a2514b0802.jpg?x-oss-process=image/watermark,type_ZHJvaWRzYW5zZmFsbGJhY2s,shadow_50,text_Q1NETiBAd2VueWlraW5n,size_20,color_FFFFFF,t_70,g_se,x_16#pic_center)
+
+
 **github 上有人对比了不同bean转换工具之间的性能，链接如下**
 [ https://github.com/arey/java-object-mapper-benchmark](https://github.com/arey/java-object-mapper-benchmark)
 
@@ -179,7 +181,11 @@ JVM 指令系统官方说明文档链接如下：
  ##### 3.4.2  代码实现
  &emsp;  代码类图结构如下所示。最底下类对应基础层，TransformUtilGenerate对应用户接口层，其他为中间层实现类。**github源码链接：
  [https://github.com/meditator-wen/bean-transform-tool](https://github.com/meditator-wen/bean-transform-tool)**
+
+
 ![类UML图](https://img-blog.csdnimg.cn/582c6c583e19457c8be105bef8f8e2d1.png?x-oss-process=image/watermark,type_d3F5LXplbmhlaQ,shadow_50,text_Q1NETiBAd2VueWlraW5n,size_20,color_FFFFFF,t_70,g_se,x_16#pic_center)
+
+
 
 上图中最底下一层是框架基础模块实现类，包括工具定义的注解类、Class解析类、自定义类加载器、系统配置解析等。这里重点说下注解类，用户引入工具包后可在对应的实体类字段中添加BeanFieldInfo设置注解属性，工具框架自动解析用户注解配置，直接影响转换类的方法体字节码生成策略。具体注解项注释如下。有些属性之间有逻辑优先级。使用方法参见使用示例。
 
@@ -322,7 +328,11 @@ CI = x ± tα/2 × (σ/√n)
   tα/2 = t-表中的值
   CI = 置信区间.
 ```
+
+
 ![性能均值对比](https://img-blog.csdnimg.cn/ef5bc6d269de4dbc8af6a66be9a2938b.png?x-oss-process=image/watermark,type_d3F5LXplbmhlaQ,shadow_50,text_Q1NETiBAd2VueWlraW5n,size_20,color_FFFFFF,t_70,g_se,x_16#pic_center)
+
+
 &emsp;  从结果来看manual  方式效率最高，原则上达到理论上限，其次是 fr.xebia.extras.selma， 均值略高于自研beanTransform  4.7%。 总体来看效率无明显差异。 自研beanTransform 高于spring beanutil  13倍以上，比mapStruct 高出 32.59%。
 ## 4  结语
 
