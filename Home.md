@@ -20,8 +20,11 @@
 
 [[https://liuyehcf.github.io/2018/02/02/Java-JSR-269-%E6%8F%92%E5%85%A5%E5%BC%8F%E6%B3%A8%E8%A7%A3%E5%A4%84%E7%90%86%E5%99%A8]](https://liuyehcf.github.io/2018/02/02/Java-JSR-269-%E6%8F%92%E5%85%A5%E5%BC%8F%E6%B3%A8%E8%A7%A3%E5%A4%84%E7%90%86%E5%99%A8)
  MapStruct和Selma 用户文档完善，官网链接如下：
+
 [mapstruct.org](https://mapstruct.org/?spm=a2c6h.12873639.0.0.2ae510f6spNgwh)
+
 [selma-java.org](http://www.selma-java.org/?spm=a2c6h.12873639.0.0.2ae510f6spNgwh)
+
 &emsp; MapStruct需要预先定义一个映射器接口，声明任何需要映射的方法，拓展性很强。在编译过程中，MapStruct将生成该接口的实现。此实现使用纯Java的方法调用源对象和目标对象之间进行映射，并非Java反射机制。换言之，他根据接口定义生成我们原本需要手动实现的bean 转换的java  源代码。使用时需要重新编译java 文件到字节码文件（Java源码编译过程：分析和输入到符号表-> 解处->语义分析和生成class文件）<u>这也就意味着无法在运行时动态生成转换类，灵活性降低。</u>对于集合类或者Map类，MapStruct框架也可自动生成转换代码，深拷贝还是浅拷贝取决于用户注解配置。使用方法示例如下：mappingControl = DeepClone.class 是指定深拷贝模式，不指定则默认浅拷贝，浅拷贝时集合类是底层是调用Array 的copy 方法。如果是深拷贝模式，MapStruct框架会生成集合遍历代码，集合中元素如果是引用类型会生成引用类型转换代码，层层转换，深度拷贝。
 
 ```java
