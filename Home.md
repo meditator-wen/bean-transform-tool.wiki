@@ -160,7 +160,7 @@ JVM 指令系统官方说明文档链接如下：
  ![ASM core Api 类图结构](https://img-blog.csdnimg.cn/fa09b923ec45417caaafaa693ff5fb2c.jpg?x-oss-process=image/watermark,type_d3F5LXplbmhlaQ,shadow_50,text_Q1NETiBAd2VueWlraW5n,size_20,color_FFFFFF,t_70,g_se,x_16#pic_center)
  以上简要描述了本工具所涉及的理论知识体系和相应的操作框架。限于篇幅，本文不做展开描述。有兴趣者可自行查阅资料学习研究。
  
- #### 3.4.1  多模式Bean 转换工具框架设计
+ #### 3.4.1  框架设计
  &emsp;  本工具设计上分为三层。工具框架设计图如下：  
 
 ![框架设计](https://img-blog.csdnimg.cn/1e4a43736f844fa090f04888173c2d38.png?x-oss-process=image/watermark,type_d3F5LXplbmhlaQ,shadow_50,text_Q1NETiBAd2VueWlraW5n,size_20,color_FFFFFF,t_70,g_se,x_16#pic_center)
